@@ -38,7 +38,11 @@ const Navbar: React.FC = () => {
       <div className="container mx-auto px-6 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 z-50">
           <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center font-bold text-white text-xl">
-    P
+    <img
+    src="/logo.png"   // your PNG path here
+    alt="Logo"
+    className="w-6 h-6 object-contain"
+  />
   </div>
           <span className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
             Pix Media

@@ -43,7 +43,7 @@ const Home: React.FC = () => {
             <motion.div variants={fadeInUp} className="inline-block mb-6 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-sm font-medium text-primary">
               🚀 Elevate Your Digital Presence
             </motion.div>
-            
+
             <motion.h1 variants={fadeInUp} className="text-5xl md:text-7xl font-bold leading-tight mb-8">
               Transforming Brands Into <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent">
@@ -117,7 +117,7 @@ const Home: React.FC = () => {
             <p className="text-gray-400 mb-8 text-lg">
               We don't just deliver services; we deliver measurable growth. Our approach combines artistic vision with hard data to ensure every campaign hits the mark.
             </p>
-            
+
             <div className="space-y-6">
               {[
                 'Data-Driven Strategies backed by analytics',
@@ -133,22 +133,22 @@ const Home: React.FC = () => {
                 </div>
               ))}
             </div>
-            
+
             <Button variant="primary" to="/about" className="mt-8">
               Learn About Our Process
             </Button>
           </motion.div>
 
           <motion.div
-             initial={{ opacity: 0, scale: 0.9 }}
-             whileInView={{ opacity: 1, scale: 1 }}
-             viewport={{ once: true }}
-             className="relative"
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="relative"
           >
             <div className="absolute inset-0 bg-gradient-to-r from-primary to-secondary rounded-2xl blur-2xl opacity-30"></div>
-            <img 
-              src="https://picsum.photos/600/600?grayscale" 
-              alt="Digital Strategy" 
+            <img
+              src="https://picsum.photos/600/600?grayscale"
+              alt="Digital Strategy"
               className="relative rounded-2xl border border-white/10 shadow-2xl grayscale hover:grayscale-0 transition-all duration-500"
             />
             {/* Floating Stats Card */}
@@ -165,28 +165,60 @@ const Home: React.FC = () => {
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Client Success Stories</h2>
         </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-           {[
-             { name: "Alex Morgan", role: "CEO, TechFlow", quote: "Pix Media transformed our online presence. Our leads tripled in just 3 months!" },
-             { name: "Sarah Jenkins", role: "Founder, Glow Up", quote: "The branding they created was exactly what we envisioned. Futuristic and clean." },
-             { name: "Michael Ross", role: "Director, EstatePrime", quote: "Their AI automation setup saved us 20 hours a week on customer support." }
-           ].map((t, i) => (
-             <div key={i} className="p-8 rounded-xl bg-white/5 border border-white/10 relative">
-               <div className="text-primary text-4xl font-serif absolute top-4 right-6 opacity-30">"</div>
-               <p className="text-gray-300 mb-6 italic">{t.quote}</p>
-               <div className="flex items-center gap-4">
-                 <div className="w-10 h-10 rounded-full bg-gray-700 overflow-hidden">
-                    <img src={`https://picsum.photos/100/100?random=${i}`} alt={t.name} />
-                 </div>
-                 <div>
-                   <div className="font-bold text-white">{t.name}</div>
-                   <div className="text-sm text-gray-500">{t.role}</div>
-                 </div>
-               </div>
-             </div>
-           ))}
+          {[
+            {
+              name: "Harsh Jain",
+              role: "CEO, Singhai Group",
+              quote:
+                "Pix Media handled our advertisements brilliantly and delivered high-quality leads consistently. Our campaign performance improved beyond expectations.",
+              image: "/tvs.png"   // public/TVS.png
+            },
+            {
+              name: "Prashant Dubey",
+              role: "Co-Founder, Barista",
+              quote:
+                "Their cinematography and event coverage were outstanding. Every visual captured the energy and elegance of our brand perfectly.",
+              image: "/barista.png" // public/barista.png
+            },
+            {
+              name: "Shubham Jain",
+              role: "Owner, Sunny Textiles",
+              quote:
+                "Their viral content strategy gave our brand massive online visibility and engagement within a very short time.",
+              image: "/sunny.JPG" // public/sunny.jpg (agar available ho)
+            }
+          ].map((t, i) => (
+            <div
+              key={i}
+              className="p-8 rounded-xl bg-white/5 border border-white/10 relative"
+            >
+              <div className="text-primary text-4xl font-serif absolute top-4 right-6 opacity-30">
+                "
+              </div>
+
+              <p className="text-gray-300 mb-6 italic">{t.quote}</p>
+
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-full bg-gray-700 overflow-hidden">
+                  <img
+                    src={t.image}
+                    alt={t.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+
+                <div>
+                  <div className="font-bold text-white">{t.name}</div>
+                  <div className="text-sm text-gray-500">{t.role}</div>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </Section>
+
 
       {/* CTA */}
       <Section className="py-20">

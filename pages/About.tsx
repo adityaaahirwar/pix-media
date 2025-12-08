@@ -2,6 +2,54 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import Section from '../components/Section';
 
+const teamMembers = [
+  {
+    name: 'Dhwaj Dronawat',
+    role: 'Co-Founder & CEO',
+    image: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    name: 'Pratiksha Singh',
+    role: 'Co-Founder & CMO',
+    image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    name: 'Aditya Ahirwar',
+    role: 'Advertising Manager',
+    image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    name: 'Rishi Singh Thakur',
+    role: 'Cinematographer & Editor',
+    image: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    name: 'Aditya Soni',
+    role: '3D & VFX Editor',
+    image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    name: 'Aditya Gupta',
+    role: 'Social Media Executive',
+    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    name: 'Ritesh Patel',
+    role: 'Cinematographer & Editor',
+    image: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    name: 'Shivendra Yadav',
+    role: 'Video Editor',
+    image: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80'
+  },
+  {
+    name: 'Jai Naman Patwekar',
+    role: 'Video Editor',
+    image: 'https://images.unsplash.com/photo-1463453091185-61582044d556?auto=format&fit=crop&w=800&q=80'
+  }
+];
+
 const About: React.FC = () => {
   return (
     <div className="pt-20">
@@ -54,12 +102,12 @@ const About: React.FC = () => {
             className="grid grid-cols-2 gap-4"
           >
              <div className="space-y-4 mt-8">
-               <img src="https://picsum.photos/400/500?random=10" className="rounded-2xl opacity-80 hover:opacity-100 transition-opacity" alt="Team 1" />
-               <img src="https://picsum.photos/400/300?random=11" className="rounded-2xl opacity-80 hover:opacity-100 transition-opacity" alt="Team 2" />
+               <img src="https://picsum.photos/400/500?random=10" className="rounded-2xl opacity-80 hover:opacity-100 transition-opacity border border-white/10" alt="Creative Process" />
+               <img src="https://picsum.photos/400/300?random=11" className="rounded-2xl opacity-80 hover:opacity-100 transition-opacity border border-white/10" alt="Teamwork" />
              </div>
              <div className="space-y-4">
-               <img src="https://picsum.photos/400/300?random=12" className="rounded-2xl opacity-80 hover:opacity-100 transition-opacity" alt="Team 3" />
-               <img src="https://picsum.photos/400/500?random=13" className="rounded-2xl opacity-80 hover:opacity-100 transition-opacity" alt="Team 4" />
+               <img src="https://picsum.photos/400/300?random=12" className="rounded-2xl opacity-80 hover:opacity-100 transition-opacity border border-white/10" alt="Strategy" />
+               <img src="https://picsum.photos/400/500?random=13" className="rounded-2xl opacity-80 hover:opacity-100 transition-opacity border border-white/10" alt="Results" />
              </div>
           </motion.div>
         </div>
@@ -86,16 +134,37 @@ const About: React.FC = () => {
 
       {/* Team */}
       <Section>
-        <h2 className="text-4xl font-bold text-center mb-12">Meet The <span className="text-primary">Team</span></h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="group relative overflow-hidden rounded-2xl">
-              <img src={`https://picsum.photos/500/600?random=${20+i}`} alt="Team Member" className="w-full h-96 object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-6">
-                <h4 className="text-xl font-bold text-white">Member Name</h4>
-                <p className="text-primary">Senior Specialist</p>
+        <div className="text-center mb-16">
+          <h2 className="text-4xl font-bold mb-6">Meet The <span className="text-primary">Team</span></h2>
+          <p className="text-gray-400 max-w-2xl mx-auto">
+            The creative minds and technical wizards behind our success.
+          </p>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {teamMembers.map((member, i) => (
+            <motion.div 
+              key={i} 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1 }}
+              className="group relative overflow-hidden rounded-2xl bg-white/5 border border-white/10 hover:border-primary/50 transition-colors"
+            >
+              <div className="aspect-[4/5] overflow-hidden">
+                <img 
+                  src={member.image} 
+                  alt={member.name} 
+                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105" 
+                />
               </div>
-            </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/40 to-transparent flex flex-col justify-end p-6">
+                <div className="transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                  <h4 className="text-xl font-bold text-white mb-1">{member.name}</h4>
+                  <p className="text-primary font-medium text-sm tracking-wide">{member.role}</p>
+                </div>
+              </div>
+            </motion.div>
           ))}
         </div>
       </Section>

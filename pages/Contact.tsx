@@ -20,7 +20,19 @@ const Contact: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    alert("Thank you! We'll be in touch shortly.");
+    
+    const subject = `New Inquiry: ${formData.service} - ${formData.business || formData.name}`;
+    const body = `Name: ${formData.name}
+Phone: ${formData.phone}
+Email: ${formData.email}
+Business: ${formData.business}
+Service Needed: ${formData.service}
+
+Message:
+${formData.message}`;
+
+    // Open default email client with pre-filled data
+    window.location.href = `mailto:pixmedia60@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
@@ -41,17 +53,29 @@ const Contact: React.FC = () => {
 
             <div className="space-y-8 mb-12">
               {[
-                { icon: MapPin, title: "Visit Us", content: "123 Innovation Dr, Tech City" },
-                { icon: Phone, title: "Call Us", content: "+1 (555) 123-4567" },
-                { icon: Mail, title: "Email Us", content: "hello@pixmedia.digital" }
+                { 
+                  icon: MapPin, 
+                  title: "Visit Us", 
+                  content: "Opt. Sam's kitchen, Nove Adaresh Colony, Yadav Colony, Jabalpur, MP 482002" 
+                },
+                { 
+                  icon: Phone, 
+                  title: "Call Us", 
+                  content: "+91 7898898868" 
+                },
+                { 
+                  icon: Mail, 
+                  title: "Email Us", 
+                  content: "pixmedia60@gmail.com" 
+                }
               ].map((item, i) => (
-                <div key={i} className="flex items-center gap-6">
-                  <div className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-primary">
+                <div key={i} className="flex items-start gap-6">
+                  <div className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-primary shrink-0">
                     <item.icon size={24} />
                   </div>
                   <div>
                     <h4 className="text-lg font-bold text-white">{item.title}</h4>
-                    <p className="text-gray-400">{item.content}</p>
+                    <p className="text-gray-400 max-w-xs">{item.content}</p>
                   </div>
                 </div>
               ))}
@@ -59,7 +83,7 @@ const Contact: React.FC = () => {
 
             {/* WhatsApp Button */}
             <a 
-              href="https://wa.me/" 
+              href="https://wa.me/917898898868" 
               target="_blank" 
               rel="noreferrer"
               className="inline-flex items-center gap-3 px-8 py-4 bg-[#25D366] text-white rounded-full font-bold hover:bg-[#20bd5a] transition-colors shadow-lg shadow-green-500/20"
@@ -122,10 +146,10 @@ const Contact: React.FC = () => {
         </div>
       </Section>
       
-      {/* Map Embed (Placeholder) */}
+      {/* Map Embed (Centered on Jabalpur) */}
       <div className="w-full h-[400px] bg-white/5 border-t border-white/10 relative filter grayscale invert">
           <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1000!2d-122.4!3d37.7!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzfCsDQyJzAwLjAiTiAxMjLCsDI0JzAwLjAiVw!5e0!3m2!1sen!2sus!4v1600000000000!5m2!1sen!2sus" 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117403.65082470124!2d79.87103006497184!3d23.17578274805727!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3981ae171171804b%3A0x62916ee3c7886401!2sJabalpur%2C%20Madhya%20Pradesh!5e0!3m2!1sen!2sin!4v1710927000000!5m2!1sen!2sin" 
             width="100%" 
             height="100%" 
             style={{ border: 0 }} 

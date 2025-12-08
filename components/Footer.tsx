@@ -10,7 +10,7 @@ const Footer: React.FC = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          
+
           {/* Brand */}
           <div>
             <Link to="/" className="flex items-center gap-2 mb-6">
@@ -19,16 +19,42 @@ const Footer: React.FC = () => {
               </div>
               <span className="text-xl font-bold text-white">Pix Media</span>
             </Link>
+
             <p className="text-gray-400 mb-6 leading-relaxed">
               Transforming brands into digital powerhouses with data-driven strategies and futuristic design.
             </p>
+
             <div className="flex gap-4">
-              {[Instagram, Twitter, Linkedin, Facebook].map((Icon, i) => (
-                <a key={i} href="#" className="w-10 h-10 rounded-full bg-white/5 hover:bg-primary/20 flex items-center justify-center text-gray-400 hover:text-white transition-all border border-white/10 hover:border-primary/50">
+              {[
+                {
+                  Icon: Instagram,
+                  url: "https://instagram.com/pixmediadigitalsolutions",
+                },
+                {
+                  Icon: Twitter,
+                  url: "https://x.com/pixmediadigitalsolutions",
+                },
+                {
+                  Icon: Linkedin,
+                  url: "https://linkdin.com/pixmediadigitalsolutions",
+                },
+                {
+                  Icon: Facebook,
+                  url: "https://facebook.com/pixmediadigitalsolutions",
+                },
+              ].map(({ Icon, url }, i) => (
+                <a
+                  key={i}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded-full bg-white/5 hover:bg-primary/20 flex items-center justify-center text-gray-400 hover:text-white transition-all border border-white/10 hover:border-primary/50"
+                >
                   <Icon size={18} />
                 </a>
               ))}
             </div>
+
           </div>
 
           {/* Quick Links */}
@@ -67,18 +93,24 @@ const Footer: React.FC = () => {
             <ul className="space-y-4">
               <li className="flex items-start gap-3 text-gray-400">
                 <MapPin className="w-5 h-5 text-primary shrink-0 mt-1" />
-                <span>123 Innovation Dr,<br />Tech City, TC 90210</span>
+                <span>
+                  Opt. Sam's Kitchen,<br />
+                  Nove Adaresh Colony, Yadav Colony,<br />
+                  Jabalpur, New Adaresh Colony,<br />
+                  Madhya Pradesh 482002
+                </span>
               </li>
               <li className="flex items-center gap-3 text-gray-400">
                 <Phone className="w-5 h-5 text-primary shrink-0" />
-                <span>+1 (555) 123-4567</span>
+                <span>+91 78988 98868</span>
               </li>
               <li className="flex items-center gap-3 text-gray-400">
                 <Mail className="w-5 h-5 text-primary shrink-0" />
-                <span>hello@pixmedia.digital</span>
+                <span>pixmedia60@gmail.com</span>
               </li>
             </ul>
           </div>
+
         </div>
 
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
