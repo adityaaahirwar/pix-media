@@ -8,11 +8,28 @@ const Portfolio: React.FC = () => {
 
   const projects: Project[] = [
     { id: '1', title: 'Neon Brand Identity', category: 'Branding', image: 'https://picsum.photos/600/400?random=1' },
+
+    
     { id: '2', title: 'TechFlow Website', category: 'Web Design', image: 'https://picsum.photos/600/400?random=2' },
     { id: '3', title: 'Fitness App Promo', category: 'Video Ads', image: 'https://picsum.photos/600/400?random=3' },
-    { id: '4', title: 'EcoShop Socials', category: 'Social Media', image: 'https://picsum.photos/600/400?random=4' },
-    { id: '5', title: 'AI Chatbot UI', category: 'Automation', image: 'https://picsum.photos/600/400?random=5' },
-    { id: '6', title: 'Finance Dashboard', category: 'Web Design', image: 'https://picsum.photos/600/400?random=6' },
+    { id: '4', title: 'EcoShop Socials', category: 'Automation', image: 'https://picsum.photos/600/400?random=4' },
+    { id: '5', title: 'Neon Brand Identity', category: 'Branding', image: 'https://picsum.photos/600/400?random=1' },
+    { id: '6', title: 'TechFlow Website', category: 'Web Design', image: 'https://picsum.photos/600/400?random=2' },
+    { id: '7', title: 'Fitness App Promo', category: 'Video Ads', image: 'https://picsum.photos/600/400?random=5' },
+
+    { id: '8', title: 'Dr. Sonal Richhariya', category: 'Social Media', image: '/portfolio/social-media/dr.sonal-richhariya.jpg' },
+    { id: '9', title: 'Sunny Textiles Jabalpur', category: 'Social Media', image: '/portfolio/social-media/sunny-textiles-jabalpur.jpg' },
+    { id: '10', title: 'Dr. Amit Richhariya', category: 'Social Media', image: '/portfolio/social-media/dr.amit-richhariya.jpg' },
+    { id: '11', title: '3M Car Care Studio', category: 'Social Media', image: '/portfolio/social-media/3m-car-care-studio.jpg' },
+    { id: '12', title: 'Armania', category: 'Social Media', image: '/portfolio/social-media/armania-cafe-&-pub.jpg' },
+    { id: '13', title: 'Barista', category: 'Social Media', image: '/portfolio/social-media/barista-jabalpur.jpg' },
+    { id: '14', title: 'Singhai TVS', category: 'Social Media', image: '/portfolio/social-media/singhai-tvs.jpg' },
+    { id: '15', title: 'Singhai Palace', category: 'Social Media', image: '/portfolio/social-media/singhai-palace.jpg' },
+    { id: '16', title: 'Verandah Brew House Kitchen', category: 'Social Media', image: '/portfolio/social-media/verandah.jpg' },
+
+    { id: '17', title: 'Finance Dashboard', category: 'Web Design', image: 'https://picsum.photos/600/400?random=6' },
+    { id: '18', title: 'AI Chatbot UI', category: 'Automation', image: 'https://picsum.photos/600/400?random=5' },
+    { id: '19', title: 'Finance Dashboard', category: 'Web Design', image: 'https://picsum.photos/600/400?random=6' },
   ];
 
   const categories = ['All', 'Social Media', 'Web Design', 'Video Ads', 'Branding', 'Automation'];
