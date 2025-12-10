@@ -55,7 +55,7 @@ const teamMembers: TeamMember[] = [
     name: 'Shivendra Yadav',
     role: 'Video Editor',
     image:
-      'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80',
+      '/team/shivendra-yadav.png',
   },
   {
     name: 'Jai Naman Patwekar',
